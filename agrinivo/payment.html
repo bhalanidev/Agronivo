@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>
+    AgriNivo – Secure Payment Gateway
+  </title>
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <!-- Bootstrap 5.3.3 CSS & Icons (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link href="css/style.css?v=7" rel="stylesheet">
+</head>
+
+<body data-page="payment">
+  <div id="app">
+    <main>
+      <div class="payment-page-bg py-4">
+        <div class="container">
+          <!-- Top Gateway Brand Strip -->
+          <div class="d-flex justify-content-between align-items-center mb-3 px-2 flex-wrap gap-2">
+            <a class="brand fs-4 fw-bold text-success text-decoration-none" href="index.html">
+              <i class="bi bi-flower2">
+              </i>
+              Agri<span class="text-dark">Nivo</span>
+              <span class="badge text-bg-success ms-2 fs-6 fw-normal">
+                Gateway
+              </span>
+            </a>
+            <a class="btn btn-sm btn-outline-secondary rounded-pill" href="checkout.html">
+              <i class="bi bi-arrow-left me-1">
+              </i>
+              Back to Checkout
+            </a>
+          </div>
+
+          <!-- Main Gateway Card -->
+          <div class="gateway-container" id="gateway-main-card">
+            <!-- Header -->
+            <div class="gateway-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <div class="text-uppercase small fw-bold text-muted">
+                  Order Details
+                </div>
+                <div class="fw-bold text-dark fs-6">
+                  Order ID:
+                  <span class="text-primary">
+                    #AGN-10521
+                  </span>
+                  · 2 item(s)
+                </div>
+                <small class="text-muted">
+                  Delivering to:
+                  <b>
+                    BHALANI DEV
+                  </b>
+                  (Junagadh)
+                </small>
+              </div>
+              <div class="d-flex align-items-center gap-2 text-secondary small">
+                <i class="bi bi-lock-fill text-success fs-5">
+                </i>
+                <span>
+                  PCI-DSS Level 1 Compliant · 256-Bit SSL Encrypted
+                </span>
+              </div>
+            </div>
+
+            <!-- 2-Column Gateway Body -->
+            <div class="row g-0">
+              <!-- Left Menu: Payment Methods -->
+              <div class="col-md-4 border-end bg-light">
+                <div class="p-3 border-bottom text-uppercase small fw-bold text-secondary">
+                  Select Payment Option
+                </div>
+                <nav class="nav flex-column" id="gateway-nav">
+                  <div class="gateway-nav-item active" data-gw-tab="upi">
+                    <span>
+                      <i class="bi bi-phone text-primary me-2">
+                      </i>
+                      UPI (Instant)
+                    </span>
+                    <span class="badge text-bg-success rounded-pill" style="font-size:0.7rem;">
+                      Fastest
+                    </span>
+                  </div>
+                  <div class="gateway-nav-item" data-gw-tab="card">
+                    <span>
+                      <i class="bi bi-credit-card text-primary me-2">
+                      </i>
+                      Credit / Debit Card
+                    </span>
+                    <i class="bi bi-chevron-right small text-muted">
+                    </i>
+                  </div>
+                  <div class="gateway-nav-item" data-gw-tab="nb">
+                    <span>
+                      <i class="bi bi-bank text-primary me-2">
+                      </i>
+                      Net Banking
+                    </span>
+                    <i class="bi bi-chevron-right small text-muted">
+                    </i>
+                  </div>
+                  <div class="gateway-nav-item" data-gw-tab="cod">
+                    <span>
+                      <i class="bi bi-cash-coin text-primary me-2">
+                      </i>
+                      Cash on Delivery
+                    </span>
+                    <i class="bi bi-chevron-right small text-muted">
+                    </i>
+                  </div>
+                </nav>
+                <div class="p-3 text-muted small mt-4 border-top">
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <i class="bi bi-patch-check-fill text-success fs-5">
+                    </i>
+                    <b class="text-dark">
+                      100% Buyer Protection
+                    </b>
+                  </div>
+                  <span>
+                    Safe payments powered by official banking partners.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Right Content: Payment Form Panel -->
+              <div class="col-md-8 p-4">
+                <!-- PANEL 1: UPI -->
+                <div class="gateway-panel" id="gw-panel-upi">
+                  <h5 class="fw-bold mb-3 text-dark">
+                    Pay using UPI
+                  </h5>
+
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold text-secondary mb-2">
+                      Choose your preferred UPI App:
+                    </label>
+                    <div class="d-flex flex-wrap gap-2">
+                      <button type="button" class="upi-app-pill selected" data-upi-app="gpay">
+                        <i class="bi bi-google text-danger">
+                        </i>
+                        Google Pay
+                      </button>
+                      <button type="button" class="upi-app-pill" data-upi-app="phonepe">
+                        <i class="bi bi-app text-primary">
+                        </i>
+                        PhonePe
+                      </button>
+                      <button type="button" class="upi-app-pill" data-upi-app="paytm">
+                        <i class="bi bi-wallet2 text-info">
+                        </i>
+                        Paytm
+                      </button>
+                      <button type="button" class="upi-app-pill" data-upi-app="qr">
+                        <i class="bi bi-qr-code text-dark">
+                        </i>
+                        Scan QR Code
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- UPI ID Entry -->
+                  <div id="gw-upi-input-group" class="mb-4">
+                    <label class="form-label small text-muted mb-1" for="gw-user-upi-id">
+                      Enter UPI ID / VPA
+                    </label>
+                    <div class="input-group" style="max-width:380px;">
+                      <input type="text" class="form-control" id="gw-user-upi-id" value=""
+                        placeholder="mobilenumber@okhdfcbank">
+                      <button class="btn btn-outline-success" type="button" id="btn-gw-verify-upi">
+                        Verify
+                      </button>
+                    </div>
+                    <div class="small text-success mt-1 d-none" id="gw-upi-status">
+                      <i class="bi bi-check-circle-fill">
+                      </i>
+                      Verified
+                    </div>
+                  </div>
+
+                  <!-- QR code display -->
+                  <div id="gw-upi-qr-display" class="d-none text-center p-3 mb-4 border rounded bg-light"
+                    style="max-width:340px;">
+                    <div class="gateway-qr-box mx-auto mb-2">
+                      <i class="bi bi-qr-code display-1 text-dark">
+                      </i>
+                    </div>
+                    <b class="text-dark d-block">
+                      Scan &amp; Pay ₹795
+                    </b>
+                    <small class="text-muted">
+                      Open Google Pay, PhonePe or BHIM to scan and pay
+                    </small>
+                  </div>
+
+                  <div class="p-3 bg-light rounded-2 mb-4 d-flex justify-content-between align-items-center">
+                    <div>
+                      <span class="text-muted small d-block">
+                        Total Payable Amount
+                      </span>
+                      <b class="fs-5 text-dark">
+                        ₹795
+                      </b>
+                    </div>
+                    <span class="badge text-bg-warning text-dark px-3 py-2">
+                      Includes ₹10 Protect Fee
+                    </span>
+                  </div>
+
+                  <button class="btn btn-success w-100 py-3 fw-bold fs-6 rounded-1 text-white shadow-sm"
+                    style="background:#2e7d32;border-color:#256628;" data-trigger-pay="UPI">
+                    PAY ₹795 VIA UPI
+                  </button>
+                </div>
+
+                <!-- PANEL 2: Credit / Debit Card -->
+                <div class="gateway-panel d-none" id="gw-panel-card">
+                  <h5 class="fw-bold mb-3 text-dark">
+                    Credit / Debit Card
+                  </h5>
+
+                  <!-- Interactive Card Preview -->
+                  <div class="gateway-card-preview mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <span class="fs-5 fw-bold" id="gw-preview-brand">
+                        CARD
+                      </span>
+                      <i class="bi bi-credit-card-2-front fs-3">
+                      </i>
+                    </div>
+                    <div class="fs-5 letter-spacing-2 mb-3" id="gw-preview-number" style="letter-spacing:3px;">
+                      •••• •••• •••• ••••
+                    </div>
+                    <div class="d-flex justify-content-between small text-uppercase">
+                      <div>
+                        <small class="opacity-75 d-block" style="font-size:0.65rem;">
+                          Card Holder
+                        </small>
+                        <span id="gw-preview-name"></span>
+                      </div>
+                      <div>
+                        <small class="opacity-75 d-block" style="font-size:0.65rem;">
+                          Expires
+                        </small>
+                        <span id="gw-preview-exp"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row g-2 mb-4">
+                    <div class="col-12">
+                      <label class="form-label small text-muted mb-1" for="gw-card-no">
+                        Card Number
+                      </label>
+                      <input type="text" class="form-control" id="gw-card-no" value="" placeholder="xxxx xxxx xxxx xxxx"
+                        maxlength="19">
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label small text-muted mb-1" for="gw-card-exp">
+                        Valid Thru (MM/YY)
+                      </label>
+                      <input type="text" class="form-control" id="gw-card-exp" value="" placeholder="MM/YY"
+                        maxlength="5">
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label small text-muted mb-1" for="gw-card-cvv">
+                        CVV
+                      </label>
+                      <input type="password" class="form-control" id="gw-card-cvv" value="" placeholder="•••"
+                        maxlength="3">
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label small text-muted mb-1" for="gw-card-holder">
+                        Cardholder Name
+                      </label>
+                      <input type="text" class="form-control" id="gw-card-holder" value=""
+                        placeholder="Name as on card">
+                    </div>
+                  </div>
+
+                  <button class="btn btn-success w-100 py-3 fw-bold fs-6 rounded-1 text-white shadow-sm"
+                    style="background:#2e7d32;border-color:#256628;" data-trigger-pay="Card">
+                    PAY ₹795 VIA CARD
+                  </button>
+                </div>
+
+                <!-- PANEL 3: Net Banking -->
+                <div class="gateway-panel d-none" id="gw-panel-nb">
+                  <h5 class="fw-bold mb-3 text-dark">
+                    Net Banking
+                  </h5>
+
+                  <div class="mb-3">
+                    <label class="form-label small text-muted mb-1" for="gw-nb-bank">Select Bank</label>
+                    <select class="form-select" id="gw-nb-bank">
+                      <option value="">-- Select Your Bank --</option>
+                      <option value="SBI">State Bank of India (SBI)</option>
+                      <option value="HDFC">HDFC Bank</option>
+                      <option value="ICICI">ICICI Bank</option>
+                      <option value="AXIS">Axis Bank</option>
+                      <option value="KOTAK">Kotak Mahindra Bank</option>
+                      <option value="BOB">Bank of Baroda</option>
+                      <option value="PNB">Punjab National Bank</option>
+                      <option value="CANARA">Canara Bank</option>
+                      <option value="UNION">Union Bank of India</option>
+                      <option value="INDUSIND">IndusInd Bank</option>
+                      <option value="IDFC">IDFC FIRST Bank</option>
+                      <option value="BOI">Bank of India</option>
+                      <option value="CENTRAL">Central Bank of India</option>
+                      <option value="YES">Yes Bank</option>
+                      <option value="FEDERAL">Federal Bank</option>
+                    </select>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label small text-muted mb-1" for="gw-nb-holder">Account Holder Name</label>
+                    <input type="text" class="form-control" id="gw-nb-holder" placeholder="Enter account holder name"
+                      value="">
+                  </div>
+
+                  <div class="row g-2 mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label small text-muted mb-1" for="gw-nb-acc">Bank Account Number</label>
+                      <input type="text" class="form-control" id="gw-nb-acc"
+                        placeholder="Enter 9-18 digit account number" maxlength="18">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small text-muted mb-1" for="gw-nb-acc-confirm">Confirm Account
+                        Number</label>
+                      <input type="password" class="form-control" id="gw-nb-acc-confirm"
+                        placeholder="Re-enter account number" maxlength="18">
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label small text-muted mb-1" for="gw-nb-ifsc">IFSC Code</label>
+                    <input type="text" class="form-control text-uppercase" id="gw-nb-ifsc"
+                      placeholder="e.g. SBIN0001234" maxlength="11">
+                    <div class="form-text small text-muted">11-character alphanumeric code printed on your chequebook or
+                      passbook</div>
+                  </div>
+
+                  <button class="btn btn-success w-100 py-3 fw-bold fs-6 rounded-1 text-white shadow-sm"
+                    style="background:#2e7d32;border-color:#256628;" data-trigger-pay="Net Banking">
+                    PAY ₹795 VIA NET BANKING
+                  </button>
+                </div>
+
+                <!-- PANEL 4: Cash on Delivery -->
+                <div class="gateway-panel d-none" id="gw-panel-cod">
+                  <h5 class="fw-bold mb-3 text-dark">
+                    Cash on Delivery (COD)
+                  </h5>
+                  <div class="alert alert-info py-3 px-3 small mb-4">
+                    <i class="bi bi-info-circle-fill me-1">
+                    </i>
+                    You can pay using cash or scan the delivery executive's UPI QR code at delivery.
+                  </div>
+
+                  <button class="btn btn-success w-100 py-3 fw-bold fs-6 rounded-1 text-white shadow-sm"
+                    style="background:#2e7d32;border-color:#256628;" data-trigger-pay="Cash on Delivery">
+                    CONFIRM ORDER (CASH ON DELIVERY)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ORDER CONFIRMED & PROFESSIONAL TAX INVOICE SCREEN -->
+          <div id="payment-success-card" class="d-none">
+            
+            <!-- Top Action Bar (hidden when printing) -->
+            <div class="no-print text-center mb-4 py-3">
+              <div class="d-inline-flex align-items-center gap-2 bg-success text-white px-4 py-2 rounded-pill shadow-sm mb-3">
+                <i class="bi bi-patch-check-fill fs-4"></i>
+                <span class="fw-bold fs-6">Payment Approved &amp; Order Placed Successfully! 🎉</span>
+              </div>
+              <p class="text-muted small mb-3">Order confirmation &amp; digital tax invoice sent to <b>bhalanidev@example.com</b> and mobile <b>+91 7859899943</b>.</p>
+              
+              <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <button class="btn btn-success rounded-pill px-4 py-2 fw-semibold shadow-sm" id="btn-print-invoice" onclick="window.print()">
+                  <i class="bi bi-file-earmark-pdf-fill me-1"></i> Download / Print Tax Invoice (PDF)
+                </button>
+                <a class="btn btn-outline-primary rounded-pill px-4 py-2" href="shop.html">
+                  <i class="bi bi-bag-plus me-1"></i> Continue Shopping
+                </a>
+                <a class="btn btn-outline-secondary rounded-pill px-4 py-2" href="index.html">
+                  <i class="bi bi-house me-1"></i> Back to Home
+                </a>
+              </div>
+            </div>
+
+            <!-- Professional Amazon / Flipkart Style Tax Invoice -->
+            <div class="invoice-wrapper mb-5">
+              <div class="invoice-box" id="printable-invoice">
+                
+                <!-- Invoice Header -->
+                <div class="row align-items-center border-bottom pb-3 mb-3">
+                  <div class="col-6">
+                    <div class="d-flex align-items-center gap-2">
+                      <i class="bi bi-flower2 text-success fs-1"></i>
+                      <div>
+                        <h3 class="fw-bold mb-0 text-success" style="letter-spacing:-0.5px;">Agri<span class="text-dark">Nivo</span></h3>
+                        <small class="text-muted text-uppercase fw-semibold" style="letter-spacing:1px;font-size:0.72rem;">Agricultural Marketplace India</small>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6 text-end">
+                    <h5 class="fw-bold text-uppercase mb-1 text-dark" style="letter-spacing:1px;">TAX INVOICE</h5>
+                    <span class="badge bg-secondary-subtle text-dark border px-2 py-1 small" style="font-size:0.72rem;">ORIGINAL FOR RECIPIENT</span>
+                    <div class="text-muted small mt-1">Invoice No: <b class="text-dark font-monospace">INV-AGN-2026-849102</b></div>
+                    <div class="text-muted small">Invoice Date: <b class="text-dark">Nov 24, 2026</b></div>
+                  </div>
+                </div>
+
+                <!-- Seller & Buyer Address Grid -->
+                <div class="row g-3 mb-3 py-2 border-bottom" style="font-size:0.85rem;">
+                  <div class="col-md-6 border-end-md pe-md-4">
+                    <div class="text-uppercase small fw-bold text-secondary mb-1" style="font-size:0.75rem;">Sold By:</div>
+                    <div class="fw-bold text-dark fs-6">AgriNivo Retail India Pvt. Ltd.</div>
+                    <div class="text-muted">Warehouse 4B, GIDC Agricultural Complex</div>
+                    <div class="text-muted">Junagadh, Gujarat - 362015, India</div>
+                    <div class="text-muted mt-1"><b>GSTIN:</b> 24AAACA1234F1Z8 &nbsp;|&nbsp; <b>PAN:</b> AAACA1234F</div>
+                    <div class="text-muted"><b>State / UT Code:</b> 24 (Gujarat)</div>
+                    <div class="text-muted"><b>Seed / Fertilizer Reg:</b> AGRI-GUJ-2024-88419</div>
+                  </div>
+                  <div class="col-md-6 ps-md-4">
+                    <div class="text-uppercase small fw-bold text-secondary mb-1" style="font-size:0.75rem;">Billing &amp; Shipping Details:</div>
+                    <div class="fw-bold text-dark fs-6">BHALANI DEV</div>
+                    <div class="text-muted">Timbavadi, near bus stop, pushti studio store street, shreenathaji society, shreenathaji krupa, Roopam Complex, Pramukh Nagar</div>
+                    <div class="text-muted">Junagadh, Gujarat - 362015</div>
+                    <div class="text-muted mt-1"><b>Phone:</b> +91 7859899943 &nbsp;|&nbsp; <b>Place of Supply:</b> Gujarat (24)</div>
+                    <div class="text-muted"><b>Order ID:</b> <span class="text-primary fw-bold font-monospace">#AGN-10521</span> &nbsp;|&nbsp; <b>Order Date:</b> Nov 24, 2026</div>
+                  </div>
+                </div>
+
+                <!-- Products Table -->
+                <div class="table-responsive mb-3">
+                  <table class="table table-bordered table-sm align-middle invoice-table mb-0" style="font-size:0.84rem;">
+                    <thead>
+                      <tr>
+                        <th style="width:5%;" class="text-center">#</th>
+                        <th>Product Description</th>
+                        <th style="width:14%;" class="text-center">HSN/SAC</th>
+                        <th style="width:8%;" class="text-center">Qty</th>
+                        <th style="width:14%;" class="text-end">Gross Rate</th>
+                        <th style="width:14%;" class="text-end">Tax (5% GST)</th>
+                        <th style="width:15%;" class="text-end">Total Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="text-center text-muted">1</td>
+                        <td>
+                          <b class="text-dark">Hybrid Tomato Seeds</b>
+                          <div class="text-muted small" style="font-size:0.75rem;">Pack Size: 50 g | Genuine AgriNivo Certified</div>
+                        </td>
+                        <td class="text-muted font-monospace small">12099900</td>
+                        <td class="text-center fw-bold">1</td>
+                        <td class="text-end">₹237.14</td>
+                        <td class="text-end text-muted small">5% (₹11.86)</td>
+                        <td class="text-end fw-bold text-dark">₹249.00</td>
+                      </tr>
+                    </tbody>
+                    <tfoot class="table-light">
+                      <tr class="fw-bold">
+                        <td colspan="3" class="text-end">Total Taxable Value &amp; GST:</td>
+                        <td class="text-center">1</td>
+                        <td class="text-end">₹237.14</td>
+                        <td class="text-end">₹11.86</td>
+                        <td class="text-end text-dark">₹249.00</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+
+                <!-- Tax Breakup & Amount in Words Grid -->
+                <div class="row g-3 mb-3 align-items-start" style="font-size:0.85rem;">
+                  <div class="col-md-7">
+                    <div class="p-3 bg-light rounded border mb-2">
+                      <div class="small text-muted mb-1 fw-semibold text-uppercase" style="font-size:0.72rem;">Invoice Amount in Words:</div>
+                      <div class="fw-bold text-dark text-capitalize" style="font-size:0.92rem;">Two Hundred and Fifty-Nine Rupees Only</div>
+                    </div>
+                    <div class="small text-muted border rounded p-2 bg-light">
+                      <div class="mb-1"><b>Payment Mode:</b> <span id="inv-pay-mode" class="fw-bold text-success">Prepaid Online Payment</span> (Payment Verified)</div>
+                      <div><b>Warranty &amp; Returns:</b> Covered under AgriNivo 7-Day Genuine Quality &amp; Replacement Assurance.</div>
+                    </div>
+                  </div>
+                  <div class="col-md-5">
+                    <div class="border rounded p-3 bg-light">
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Taxable Subtotal:</span>
+                        <span class="fw-medium">₹237.14</span>
+                      </div>
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">CGST (2.5%):</span>
+                        <span class="fw-medium">₹5.93</span>
+                      </div>
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">SGST (2.5%):</span>
+                        <span class="fw-medium">₹5.93</span>
+                      </div>
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Shipping &amp; Delivery:</span>
+                        <span class="text-success fw-bold">FREE</span>
+                      </div>
+                      <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Platform Handling Fee:</span>
+                        <span class="fw-medium">₹10.00</span>
+                      </div>
+                      <div class="d-flex justify-content-between border-top pt-2 fs-6">
+                        <b class="text-dark">Total Amount Paid:</b>
+                        <b class="text-success fs-5">₹259</b>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Footer Seal, QR Code & Signatory -->
+                <div class="row pt-3 border-top align-items-end text-muted small" style="font-size:0.8rem;">
+                  <div class="col-sm-7 mb-2 mb-sm-0">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="border p-1 bg-white rounded text-center shadow-sm" style="width:64px;height:64px;">
+                        <i class="bi bi-qr-code text-dark" style="font-size:2.5rem;line-height:1;"></i>
+                      </div>
+                      <div>
+                        <b class="text-dark d-block">Digitally Verified E-Invoice</b>
+                        <span class="text-muted" style="font-size:0.75rem;">Scan QR code with any UPI/Tax scanner to verify authenticity on GST registry.</span>
+                        <div class="text-muted mt-1" style="font-size:0.72rem;">This is a computer-generated invoice and requires no physical signature.</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-5 text-sm-end">
+                    <div class="text-center d-inline-block">
+                      <div class="invoice-stamp mb-1">
+                        <i class="bi bi-patch-check-fill"></i> Digitally Signed &amp; Authorized
+                      </div>
+                      <div class="fw-bold text-dark mt-1" style="font-size:0.82rem;">AgriNivo Retail India Pvt. Ltd.</div>
+                      <small class="text-muted" style="font-size:0.72rem;">Authorized Signatory</small>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer pt-4 pb-3">
+      <div class="container text-center text-muted small">
+        <div class="d-flex justify-content-center gap-3 mb-2 flex-wrap">
+          <span>
+            <i class="bi bi-shield-check text-success">
+            </i>
+            256-Bit SSL Encrypted
+          </span>
+          <span>
+            <i class="bi bi-patch-check text-success">
+            </i>
+            Verified by Visa &amp; Mastercard
+          </span>
+          <span>
+            <i class="bi bi-lock text-success">
+            </i>
+            PCI-DSS Level 1
+          </span>
+        </div>
+        <p class="mb-0">
+          © 2026 AgriNivo Payments. All transactions are securely processed.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toasts" class="toast-container position-fixed bottom-0 end-0 p-3">
+  </div>
+  <div id="modal-root">
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="js/data.js">
+  </script>
+  <script src="js/components.js?v=3">
+  </script>
+  <script src="js/pages.js?v=5">
+  </script>
+  <script src="js/main.js?v=3">
+  </script>
+</body>
+
+</html>

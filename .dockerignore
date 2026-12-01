@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+venv/
+.venv/
+.vscode/
+.git/
+.gitignore
+.env
+*.pem
+*.key
+.pytest_cache/
+*.log

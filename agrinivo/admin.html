@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriNivo Admin Panel</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* -------------------------------------------------------------------------
+   AGRINIVO ADMIN - CSS VARIABLES & RESET
+------------------------------------------------------------------------- */
+:root {
+  --sidebar-w: 260px;
+  --sidebar-bg: #14391c;
+  --sidebar-active: #1e5228;
+  --sidebar-hover: #1a4522;
+  --accent: #2e7d32;
+  --accent-light: #43a047;
+  --accent-pale: #e8f5e9;
+  --accent-pale2: #c8e6c9;
+  --bg: #f0f7f0;
+  --card-bg: #ffffff;
+  --border: #e0ede0;
+  --text: #1b2e1b;
+  --text-muted: #6b7c6b;
+  --text-light: #9aaa9a;
+  --header-h: 64px;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(20,57,28,.09);
+  --shadow-hover: 0 6px 24px rgba(20,57,28,.15);
+  --transition: .18s ease;
+  --yellow: #f59e0b;
+  --blue: #2563eb;
+  --red: #dc2626;
+  --cyan: #0891b2;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px;scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+input,select,textarea{font-family:inherit}
+img{max-width:100%}
+table{border-collapse:collapse;width:100%}
+
+/* -------------------------------------------------------------------------
+   LAYOUT
+------------------------------------------------------------------------- */
+.admin-wrap{display:flex;min-height:100vh}
+
+/* -------------------------------------------------------------------------
+   SIDEBAR
+------------------------------------------------------------------------- */
+.sidebar{
+  width:var(--sidebar-w);min-width:var(--sidebar-w);
+  background:var(--sidebar-bg);
+  color:#fff;
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;bottom:0;z-index:200;
+  transition:transform var(--transition);
+  overflow-y:auto;overflow-x:hidden;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#2e5c35;border-radius:2px}
+.sidebar-brand{
+  display:flex;align-items:center;gap:10px;
+  padding:20px 22px 16px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:1.25rem;font-weight:700;letter-spacing:.3px;
+  color:#fff;
+}
+.sidebar-brand .brand-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,#4caf50,#2e7d32);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;color:#fff;
+}
+.sidebar-brand .brand-sub{font-size:.68rem;font-weight:400;opacity:.65;display:block;margin-top:1px}
+.sidebar-nav{flex:1;padding:12px 0}
+.nav-section-label{
+  font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(255,255,255,.35);padding:14px 22px 4px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:11px;
+  padding:10px 22px;margin:1px 10px;border-radius:9px;
+  font-size:.88rem;font-weight:500;
+  color:rgba(255,255,255,.8);
+  transition:background var(--transition),color var(--transition);
+  cursor:pointer;border:none;background:none;width:calc(100% - 20px);text-align:left;
+  position:relative;
+}
+.nav-item i{font-size:1rem;flex-shrink:0;width:20px;text-align:center}
+.nav-item:hover{background:var(--sidebar-hover);color:#fff}
+.nav-item.active{background:var(--sidebar-active);color:#fff;font-weight:600}
+.nav-item.active::before{content:'';width:3px;height:70%;background:#4caf50;border-radius:2px;position:absolute;left:10px}
+.nav-badge{
+  margin-left:auto;background:#4caf50;color:#fff;
+  font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:999px;
+}
+.sidebar-footer{
+  padding:14px 22px;border-top:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;gap:10px;
+}
+.sidebar-footer .avatar{
+  width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4caf50,#1b5e20);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:#fff;flex-shrink:0;
+}
+.sidebar-footer .admin-name{font-size:.8rem;font-weight:600;color:rgba(255,255,255,.9)}
+.sidebar-footer .admin-role{font-size:.68rem;color:rgba(255,255,255,.45)}
+
+/* -------------------------------------------------------------------------
+   MAIN CONTENT
+------------------------------------------------------------------------- */
+.main-content{
+  margin-left:var(--sidebar-w);
+  flex:1;min-height:100vh;
+  display:flex;flex-direction:column;
+}
+
+/* -------------------------------------------------------------------------
+   TOPBAR
+------------------------------------------------------------------------- */
+.topbar{
+  height:var(--header-h);
+  background:#fff;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;
+  padding:0 28px;gap:16px;
+  position:sticky;top:0;z-index:100;
+}
+.topbar-hamburger{
+  display:none;background:none;border:none;font-size:1.3rem;color:var(--text);padding:4px;
+}
+.topbar-title{font-size:1.1rem;font-weight:700;color:var(--text)}
+.topbar-sub{font-size:.75rem;color:var(--text-muted);margin-top:1px}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:8px;font-size:.82rem;font-weight:600;
+  border:none;transition:background var(--transition),box-shadow var(--transition),transform var(--transition);
+  cursor:pointer;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-light);box-shadow:0 4px 12px rgba(46,125,50,.3)}
+.btn-outline{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.btn-outline:hover{background:var(--accent-pale);box-shadow:var(--shadow)}
+.btn-sm{padding:5px 12px;font-size:.77rem}
+.btn-danger{background:#dc2626;color:#fff}
+.btn-danger:hover{background:#b91c1c}
+.btn-warning{background:#f59e0b;color:#fff}
+.btn-warning:hover{background:#d97706}
+.btn-secondary{background:#e5e7eb;color:var(--text)}
+.btn-secondary:hover{background:#d1d5db}
+.btn-icon{padding:6px;border-radius:7px;background:var(--accent-pale);color:var(--accent);border:none}
+.btn-icon:hover{background:var(--accent-pale2)}
+.topbar-notify{
+  width:38px;height:38px;border-radius:50%;background:var(--accent-pale);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--accent);cursor:pointer;position:relative;border:none;
+}
+.topbar-notify .dot{
+  position:absolute;top:5px;right:6px;width:8px;height:8px;
+  background:#dc2626;border-radius:50%;border:1.5px solid #fff;
+}
+.topbar-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,#4caf50,#1b5e20);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.85rem;color:#fff;cursor:pointer;
+}
+
+/* -------------------------------------------------------------------------
+   PAGE WRAPPER
+------------------------------------------------------------------------- */
+.page-wrap{flex:1;padding:28px;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page-header{margin-bottom:22px}
+.page-header h2{font-size:1.4rem;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px}
+.page-header p{font-size:.8rem;color:var(--text-muted);margin-top:3px}
+
+/* -------------------------------------------------------------------------
+   CARDS
+------------------------------------------------------------------------- */
+.card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:20px;
+}
+.card:hover{box-shadow:var(--shadow-hover)}
+.card-title{
+  font-size:.88rem;font-weight:700;color:var(--text);
+  display:flex;align-items:center;gap:8px;margin-bottom:16px;
+}
+.card-title i{color:var(--accent);font-size:1rem}
+
+/* -------------------------------------------------------------------------
+   STAT CARDS
+------------------------------------------------------------------------- */
+.stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:24px}
+.stat-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 20px;display:flex;align-items:center;gap:14px;
+  box-shadow:var(--shadow);transition:transform var(--transition),box-shadow var(--transition);
+  cursor:default;
+}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.stat-icon{
+  width:52px;height:52px;border-radius:12px;
+  background:var(--accent-pale);display:flex;align-items:center;
+  justify-content:center;font-size:1.4rem;color:var(--accent);flex-shrink:0;
+}
+.stat-info .stat-val{font-size:1.5rem;font-weight:800;color:var(--text);line-height:1.1}
+.stat-info .stat-label{font-size:.72rem;color:var(--text-muted);margin-top:2px}
+.stat-info .stat-growth{
+  font-size:.7rem;font-weight:600;color:#2e7d32;
+  display:flex;align-items:center;gap:3px;margin-top:5px;
+}
+.stat-info .stat-growth i{font-size:.75rem}
+
+/* -------------------------------------------------------------------------
+   CHART GRID
+------------------------------------------------------------------------- */
+.chart-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:24px}
+.chart-wrap{position:relative;height:280px}
+
+/* -------------------------------------------------------------------------
+   TABLE GRID
+------------------------------------------------------------------------- */
+.table-grid{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-bottom:24px}
+
+/* -------------------------------------------------------------------------
+   DATA TABLES
+------------------------------------------------------------------------- */
+.table-wrap{overflow-x:auto;border-radius:8px}
+.data-table{width:100%;font-size:.82rem}
+.data-table thead th{
+  background:var(--accent-pale);color:var(--accent);
+  font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.7px;
+  padding:10px 14px;text-align:left;border-bottom:2px solid var(--accent-pale2);white-space:nowrap;
+}
+.data-table tbody tr{border-bottom:1px solid var(--border);transition:background var(--transition)}
+.data-table tbody tr:last-child{border-bottom:none}
+.data-table tbody tr:hover{background:var(--accent-pale)}
+.data-table td{padding:11px 14px;vertical-align:middle;color:var(--text)}
+.data-table td small{color:var(--text-muted);font-size:.72rem}
+
+/* -------------------------------------------------------------------------
+   BADGES
+------------------------------------------------------------------------- */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:700;white-space:nowrap;
+}
+.badge-green{background:#dcfce7;color:#15803d}
+.badge-blue{background:#dbeafe;color:#1d4ed8}
+.badge-yellow{background:#fef3c7;color:#92400e}
+.badge-red{background:#fee2e2;color:#991b1b}
+.badge-cyan{background:#cffafe;color:#0e7490}
+.badge-gray{background:#f3f4f6;color:#374151}
+.badge-purple{background:#f3e8ff;color:#6b21a8}
+
+/* -------------------------------------------------------------------------
+   TOOLBAR (Search + Filters Row)
+------------------------------------------------------------------------- */
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.search-box{
+  display:flex;align-items:center;gap:8px;
+  background:#fff;border:1.5px solid var(--border);border-radius:9px;
+  padding:7px 12px;flex:1;min-width:200px;max-width:360px;
+  transition:border-color var(--transition),box-shadow var(--transition);
+}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,125,50,.12)}
+.search-box i{color:var(--text-muted);font-size:.95rem}
+.search-box input{
+  border:none;outline:none;font-size:.82rem;color:var(--text);
+  background:transparent;width:100%;
+}
+.filter-select{
+  border:1.5px solid var(--border);border-radius:9px;
+  padding:7px 12px;font-size:.8rem;color:var(--text);
+  background:#fff;outline:none;cursor:pointer;
+  transition:border-color var(--transition);
+}
+.filter-select:focus{border-color:var(--accent)}
+
+/* -------------------------------------------------------------------------
+   PAGINATION
+------------------------------------------------------------------------- */
+.pagination{display:flex;align-items:center;gap:5px;margin-top:16px;justify-content:flex-end}
+.page-btn{
+  width:32px;height:32px;border-radius:7px;border:1.5px solid var(--border);
+  background:#fff;font-size:.8rem;font-weight:600;color:var(--text);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background var(--transition),border-color var(--transition),color var(--transition);
+}
+.page-btn:hover{border-color:var(--accent);color:var(--accent)}
+.page-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.page-info{font-size:.75rem;color:var(--text-muted);margin-right:auto}
+
+/* -------------------------------------------------------------------------
+   MODALS
+------------------------------------------------------------------------- */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.45);
+  display:flex;align-items:center;justify-content:center;
+  z-index:1000;padding:16px;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{
+  background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.2);
+  width:100%;max-width:560px;max-height:90vh;overflow-y:auto;
+  transform:scale(.94) translateY(10px);transition:transform .2s;
+}
+.modal-overlay.open .modal-box{transform:scale(1) translateY(0)}
+.modal-box.modal-lg{max-width:720px}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 24px 14px;border-bottom:1px solid var(--border);
+}
+.modal-header h3{font-size:1rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
+.modal-close{
+  width:32px;height:32px;border-radius:7px;border:none;
+  background:var(--accent-pale);color:var(--accent);font-size:1rem;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.modal-body{padding:20px 24px}
+.modal-footer{
+  padding:14px 24px 20px;display:flex;justify-content:flex-end;gap:10px;
+  border-top:1px solid var(--border);
+}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:.78rem;font-weight:600;color:var(--text);margin-bottom:5px}
+.form-control{
+  width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;
+  font-size:.83rem;color:var(--text);background:#fff;outline:none;
+  transition:border-color var(--transition),box-shadow var(--transition);
+}
+.form-control:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,125,50,.12)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-select{
+  width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;
+  font-size:.83rem;color:var(--text);background:#fff;outline:none;cursor:pointer;
+}
+.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,125,50,.12)}
+
+/* -------------------------------------------------------------------------
+   CONFIRM DIALOG
+------------------------------------------------------------------------- */
+.confirm-box{max-width:400px}
+.confirm-icon{
+  width:56px;height:56px;border-radius:50%;background:#fee2e2;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;color:#dc2626;margin:0 auto 14px;
+}
+
+/* -------------------------------------------------------------------------
+   TOAST
+------------------------------------------------------------------------- */
+#toast-container{
+  position:fixed;bottom:28px;right:28px;z-index:9999;
+  display:flex;flex-direction:column;gap:10px;
+}
+.toast-item{
+  background:#fff;border-left:4px solid var(--accent);
+  border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.14);
+  padding:12px 18px;display:flex;align-items:center;gap:10px;
+  font-size:.82rem;font-weight:500;min-width:260px;max-width:360px;
+  animation:toastIn .25s ease;
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:none}}
+.toast-item.error{border-color:#dc2626}
+.toast-item.warning{border-color:#f59e0b}
+.toast-icon{font-size:1.1rem;flex-shrink:0}
+
+/* -------------------------------------------------------------------------
+   SETTINGS TABS
+------------------------------------------------------------------------- */
+.tab-nav{display:flex;gap:4px;border-bottom:2px solid var(--border);margin-bottom:20px;overflow-x:auto}
+.tab-btn{
+  padding:9px 18px;border:none;background:none;font-size:.82rem;font-weight:600;
+  color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;
+  white-space:nowrap;transition:color var(--transition),border-color var(--transition);
+}
+.tab-btn.active{color:var(--accent);border-color:var(--accent)}
+.tab-pane{display:none}
+.tab-pane.active{display:block;animation:fadeIn .2s ease}
+
+/* -------------------------------------------------------------------------
+   REPORTS
+------------------------------------------------------------------------- */
+.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.report-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;text-align:center;box-shadow:var(--shadow);
+  transition:transform var(--transition);cursor:pointer;
+}
+.report-card:hover{transform:translateY(-2px)}
+.report-card .rc-icon{
+  width:50px;height:50px;border-radius:12px;background:var(--accent-pale);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;color:var(--accent);margin:0 auto 10px;
+}
+.report-card .rc-val{font-size:1.4rem;font-weight:800;color:var(--text)}
+.report-card .rc-label{font-size:.72rem;color:var(--text-muted);margin-top:2px}
+.report-card .rc-growth{font-size:.72rem;color:#2e7d32;font-weight:600;margin-top:4px}
+
+/* -------------------------------------------------------------------------
+   PROFILE / SETTINGS
+------------------------------------------------------------------------- */
+.profile-banner{
+  background:linear-gradient(135deg,var(--sidebar-bg),#2e5c35);
+  border-radius:var(--radius);padding:24px;color:#fff;
+  display:flex;align-items:center;gap:18px;margin-bottom:20px;
+}
+.profile-avatar-big{
+  width:72px;height:72px;border-radius:50%;border:3px solid rgba(255,255,255,.3);
+  background:linear-gradient(135deg,#4caf50,#1b5e20);
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;color:#fff;flex-shrink:0;
+}
+.profile-banner h3{font-size:1.1rem;font-weight:700}
+.profile-banner p{font-size:.78rem;opacity:.7;margin-top:2px}
+
+/* -------------------------------------------------------------------------
+   STARS & THUMBNAILS
+------------------------------------------------------------------------- */
+.stars{color:#f59e0b;font-size:.85rem}
+.product-thumb-sm{
+  width:38px;height:38px;border-radius:8px;
+  background:var(--accent-pale);display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--accent);flex-shrink:0;
+}
+
+/* -------------------------------------------------------------------------
+   MOBILE OVERLAY
+------------------------------------------------------------------------- */
+.sidebar-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:199;
+}
+
+/* -------------------------------------------------------------------------
+   RESPONSIVE
+------------------------------------------------------------------------- */
+@media(max-width:1200px){
+  .stat-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:992px){
+  :root{--sidebar-w:260px}
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.mobile-open{transform:none}
+  .sidebar-overlay{display:block}
+  .sidebar-overlay.show{display:block;animation:fadeIn .2s}
+  .sidebar-overlay:not(.show){display:none}
+  .main-content{margin-left:0}
+  .topbar-hamburger{display:flex}
+  .chart-grid{grid-template-columns:1fr}
+  .table-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .page-wrap{padding:16px}
+  .topbar{padding:0 16px}
+  .report-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:420px){
+  .stat-grid{grid-template-columns:1fr}
+  .report-grid{grid-template-columns:1fr}
+}
+
+/* AUTH GATE (ADMIN LOGIN / REGISTER) */
+.auth-gate{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:24px;background:linear-gradient(135deg,#e8f5e9 0%,#f0f7f0 50%,#dcedc8 100%);
+}
+.auth-card{
+  width:100%;max-width:440px;background:#fff;border:1px solid var(--border);
+  border-radius:16px;box-shadow:0 16px 48px rgba(20,57,28,.14);overflow:hidden;
+  animation:fadeIn .25s ease;
+}
+.auth-card-head{
+  background:linear-gradient(135deg,var(--sidebar-bg),var(--accent));
+  color:#fff;padding:24px 28px;text-align:center;
+}
+.auth-card-head .auth-logo{
+  width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.16);
+  display:inline-flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:10px;
+}
+.auth-card-head h2{font-size:1.25rem;font-weight:700;margin-bottom:4px}
+.auth-card-head p{font-size:.78rem;opacity:.85}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);background:#f8fbf8}
+.auth-tab-btn{
+  padding:13px;font-size:.86rem;font-weight:700;color:var(--text-muted);
+  border:none;background:none;border-bottom:2.5px solid transparent;transition:var(--transition);
+}
+.auth-tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);background:#fff}
+.auth-card-body{padding:24px 28px}
+.auth-error{
+  background:#fee2e2;color:#b91c1c;font-size:.78rem;font-weight:600;
+  padding:9px 12px;border-radius:8px;margin-bottom:14px;display:none;
+}
+.auth-demo-hint{
+  background:var(--accent-pale);color:var(--sidebar-bg);font-size:.75rem;
+  padding:8px 12px;border-radius:8px;margin-bottom:14px;border:1px solid var(--accent-pale2);
+}
+.auth-footer-link{text-align:center;margin-top:16px;font-size:.8rem;color:var(--text-muted)}
+.auth-footer-link a{color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- ADMIN AUTH GATE (LOGIN / REGISTER BEFORE DASHBOARD) -->
+<div class="auth-gate" id="admin-auth-gate">
+  <div class="auth-card">
+    <div class="auth-card-head">
+      <div class="auth-logo"><i class="bi bi-flower1"></i></div>
+      <h2>AgriNivo Admin Portal</h2>
+      <p>Sign in or register an administrator account to continue</p>
+    </div>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab-btn active" id="admin-tab-login" onclick="switchAdminAuthTab('login')">Admin Login</button>
+      <button type="button" class="auth-tab-btn" id="admin-tab-register" onclick="switchAdminAuthTab('register')">Register Admin</button>
+    </div>
+    <div class="auth-card-body">
+      <div class="auth-error" id="admin-auth-error"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="admin-login-email">Email Address *</label>
+          <input type="email" class="form-control" id="admin-login-email" placeholder="admin@agrinivo.in" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-login-pw">Password *</label>
+          <input type="password" class="form-control" id="admin-login-pw" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:11px">
+          <i class="bi bi-box-arrow-in-right"></i> Login to Admin Dashboard
+        </button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="admin-register-form" style="display:none" onsubmit="handleAdminRegister(event)">
+        <div class="form-group">
+          <label class="form-label" for="admin-reg-name">Full Name *</label>
+          <input type="text" class="form-control" id="admin-reg-name" placeholder="e.g. Dev Bhalani" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-reg-email">Email Address *</label>
+          <input type="email" class="form-control" id="admin-reg-email" placeholder="name@agrinivo.in" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="admin-reg-pw">Password *</label>
+            <input type="password" class="form-control" id="admin-reg-pw" placeholder="Min 6 chars" minlength="6" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="admin-reg-cpw">Confirm *</label>
+            <input type="password" class="form-control" id="admin-reg-cpw" placeholder="Confirm" minlength="6" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:11px">
+          <i class="bi bi-person-plus"></i> Register &amp; Open Admin Panel
+        </button>
+      </form>
+
+      <div class="auth-footer-link">
+        <a href="index.html" onclick="backToStore(event)"><i class="bi bi-arrow-left"></i> Back to AgriNivo Store</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR OVERLAY (Mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ADMIN WRAPPER -->
+<div class="admin-wrap" id="admin-wrap" style="display:none" hidden>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-flower1"></i></div>
+      <div>
+        AgriNivo
+        <span class="brand-sub">Admin Dashboard</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <button class="nav-item active" onclick="showPage('dashboard')">
+        <i class="bi bi-speedometer2"></i> Dashboard
+      </button>
+
+      <div class="nav-section-label">Management</div>
+      <button class="nav-item" onclick="showPage('farmers')">
+        <i class="bi bi-person-badge"></i> Farmers
+      </button>
+      <button class="nav-item" onclick="showPage('customers')">
+        <i class="bi bi-people"></i> Customers
+      </button>
+      <button class="nav-item" onclick="showPage('categories')">
+        <i class="bi bi-grid"></i> Categories
+      </button>
+      <button class="nav-item" onclick="showPage('subcategories')">
+        <i class="bi bi-diagram-3"></i> Subcategories
+      </button>
+      <button class="nav-item" onclick="showPage('products')">
+        <i class="bi bi-box-seam"></i> Products
+      </button>
+
+      <div class="nav-section-label">Commerce</div>
+      <button class="nav-item" onclick="showPage('orders')">
+        <i class="bi bi-receipt"></i> Orders
+      </button>
+      <button class="nav-item" onclick="showPage('payments')">
+        <i class="bi bi-credit-card"></i> Payments
+      </button>
+      <button class="nav-item" onclick="showPage('reviews')">
+        <i class="bi bi-star"></i> Reviews
+      </button>
+
+      <div class="nav-section-label">Analytics</div>
+      <button class="nav-item" onclick="showPage('reports')">
+        <i class="bi bi-bar-chart"></i> Reports
+      </button>
+
+      <div class="nav-section-label">System</div>
+      <button class="nav-item" onclick="showPage('settings')">
+        <i class="bi bi-gear"></i> Settings
+      </button>
+      <button class="nav-item" onclick="handleAdminLogout()">
+        <i class="bi bi-box-arrow-left"></i> Logout
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="avatar" id="admin-sidebar-avatar">A</div>
+      <div>
+        <div class="admin-name" id="admin-sidebar-name">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="topbar-hamburger" onclick="toggleSidebar()">
+        <i class="bi bi-list"></i>
+      </button>
+      <div>
+        <div class="topbar-title" id="topbar-title">Admin Dashboard</div>
+        <div class="topbar-sub" id="topbar-sub">Welcome back! Real-time overview for AgriNivo.</div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-notify" title="Notifications">
+          <i class="bi bi-bell"></i>
+          <span class="dot"></span>
+        </button>
+        <a href="index.html" class="btn btn-outline btn-sm" onclick="backToStore(event)">
+          <i class="bi bi-shop"></i> Back to Store
+        </a>
+        <div class="topbar-avatar" title="Admin Profile">A</div>
+      </div>
+    </header>
+
+    <!-- PAGE WRAPPER -->
+    <div class="page-wrap">
+
+      <!-- ========================================
+           PAGE 1: DASHBOARD
+      ======================================== -->
+      <div id="page-dashboard">
+        <div class="page-header">
+          <h2><i class="bi bi-speedometer2" style="color:var(--accent)"></i> Dashboard Overview</h2>
+          <p>Real-time statistics and insights for your AgriNivo store.</p>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-person-badge"></i></div>
+            <div class="stat-info">
+              <div class="stat-val">2,540</div>
+              <div class="stat-label">Total Farmers</div>
+              <div class="stat-growth"><i class="bi bi-arrow-up-short"></i>+86 this month</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-people"></i></div>
+            <div class="stat-info">
+              <div class="stat-val">18,920</div>
+              <div class="stat-label">Total Customers</div>
+              <div class="stat-growth"><i class="bi bi-arrow-up-short"></i>+5.2% growth</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-box-seam"></i></div>
+            <div class="stat-info">
+              <div class="stat-val">9,860</div>
+              <div class="stat-label">Total Products</div>
+              <div class="stat-growth"><i class="bi bi-arrow-up-short"></i>+240 added</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-receipt"></i></div>
+            <div class="stat-info">
+              <div class="stat-val">41,205</div>
+              <div class="stat-label">Total Orders</div>
+              <div class="stat-growth"><i class="bi bi-arrow-up-short"></i>+9.1% growth</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-currency-rupee"></i></div>
+            <div class="stat-info">
+              <div class="stat-val">&#8377;2.41 Cr</div>
+              <div class="stat-label">Total Revenue</div>
+              <div class="stat-growth"><i class="bi bi-arrow-up-short"></i>+11.6% growth</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHARTS -->
+        <div class="chart-grid">
+          <div class="card">
+            <div class="card-title"><i class="bi bi-graph-up-arrow"></i> Sales Analytics (This Week)</div>
+            <div class="chart-wrap"><canvas id="salesChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><i class="bi bi-bar-chart-fill"></i> Monthly Revenue (&#8377; Lakh)</div>
+            <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+          </div>
+        </div>
+
+        <!-- TABLES -->
+        <div class="table-grid">
+          <!-- Recent Orders -->
+          <div class="card">
+            <div class="card-title"><i class="bi bi-clock-history"></i> Recent Orders</div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order</th><th>Customer</th><th>Item</th><th>Amount</th><th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>#AGN-1042</strong></td><td>Ramesh Patel</td><td>Tomato Seeds x 4</td><td>&#8377;596</td><td><span class="badge badge-green">Delivered</span></td></tr>
+                  <tr><td><strong>#AGN-1041</strong></td><td>Sunita Devi</td><td>Vermicompost x 2</td><td>&#8377;598</td><td><span class="badge badge-blue">Shipped</span></td></tr>
+                  <tr><td><strong>#AGN-1040</strong></td><td>Arjun Singh</td><td>Drip Irrigation Kit</td><td>&#8377;2,499</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+                  <tr><td><strong>#AGN-1039</strong></td><td>Meera Joshi</td><td>NPK Fertilizer x 3</td><td>&#8377;1,185</td><td><span class="badge badge-cyan">Shipped</span></td></tr>
+                  <tr><td><strong>#AGN-1038</strong></td><td>Ravi Kumar</td><td>Neem Pesticide x 1</td><td>&#8377;449</td><td><span class="badge badge-red">Cancelled</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Top Selling -->
+          <div class="card">
+            <div class="card-title"><i class="bi bi-trophy"></i> Top-Selling Products</div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Product</th><th>Units</th><th>Revenue</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px">
+                        <div class="product-thumb-sm"><i class="bi bi-flower1"></i></div>
+                        <div><strong>Premium Tomato Seeds</strong><br><small>Seeds</small></div>
+                      </div>
+                    </td>
+                    <td>980</td><td>&#8377;1,46,020</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px">
+                        <div class="product-thumb-sm"><i class="bi bi-tree"></i></div>
+                        <div><strong>Organic Vermicompost</strong><br><small>Fertilizer</small></div>
+                      </div>
+                    </td>
+                    <td>850</td><td>&#8377;2,54,150</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px">
+                        <div class="product-thumb-sm"><i class="bi bi-capsule"></i></div>
+                        <div><strong>NPK 19-19-19</strong><br><small>Fertilizer</small></div>
+                      </div>
+                    </td>
+                    <td>720</td><td>&#8377;3,95,280</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px">
+                        <div class="product-thumb-sm"><i class="bi bi-droplet"></i></div>
+                        <div><strong>Drip Irrigation Kit</strong><br><small>Equipment</small></div>
+                      </div>
+                    </td>
+                    <td>640</td><td>&#8377;16,00,000</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px">
+                        <div class="product-thumb-sm"><i class="bi bi-box"></i></div>
+                        <div><strong>Hybrid Maize Seeds</strong><br><small>Seeds</small></div>
+                      </div>
+                    </td>
+                    <td>580</td><td>&#8377;87,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div><!-- /dashboard -->
+
+
+      <!-- ========================================
+           PAGE 2: FARMERS
+      ======================================== -->
+      <div id="page-farmers" style="display:none">
+        <div class="page-header">
+          <h2><i class="bi bi-person-badge" style="color:var(--accent)"></i> Farmer Management</h2>
+          <p>View, add, edit and manage all registered farmers.</p>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input type="text" id="farmer-search" placeholder="Search farmers..." oninput="filterTable('farmer-table','farmer-search')">
+            </div>
+            <select class="filter-select" id="farmer-status-filter" onchange="filterTable('farmer-table','farmer-search')">
+              <option value="">All Status</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+            <button class="btn btn-primary" onclick="openModal('modal-add-farmer')">
+              <i class="bi bi-plus-lg"></i> Add Farmer
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="farmer-table">
+              <thead>
+                <tr>
+                  <th>Farmer ID</th><th>Name</th><th>Mobile</th><th>Email</th>
+                  <th>Location</th><th>Total Orders</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="farmers-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="farmers-pagination"></div>
+        </div>
+      </div><!-- /farmers -->
+
+
+      <!-- ========================================
+           PAGE 3: CUSTOMERS
+      ======================================== -->
+      <div id="page-customers" style="display:none">
+        <div class="page-header">
+          <h2><i class="bi bi-people" style="color:var(--accent)"></i> Customer Management</h2>
+          <p>Manage all registered customers on AgriNivo.</p>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input type="text" id="cust-search" placeholder="Search customers..." oninput="filterTable('cust-table','cust-search')">
+            </div>
+            <select class="filter-select" onchange="filterTable('cust-table','cust-search')">
+              <option value="">All Status</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+            <button class="btn btn-primary" onclick="openModal('modal-add-customer')">
+              <i class="bi bi-plus-lg"></i> Add Customer
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="cust-table">
+              <thead>
+                <tr>
+                  <th>Cust ID</th><th>Name</th><th>Mobile</th><th>Email</th>
+                  <th>Total Orders</th><th>Total Spent</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customers-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="customers-pagination"></div>
+        </div>
+      </div><!-- /customers -->
+
+
+      <!-- ========================================
+           PAGE 4: CATEGORIES
+      ======================================== -->
+      <div id="page-categories" style="display:none">
+        <div class="page-header">
+          <h2><i class="bi bi-grid" style="color:var(--accent)"></i> Category Management</h2>
+          <p>Manage product categories for your AgriNivo store.</p>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input type="text" id="cat-search" placeholder="Search categories..." oninput="filterTable('cat-table','cat-search')">
+            </div>
+            <button class="btn btn-primary" onclick="openModal('modal-add-category')">
+              <i class="bi bi-plus-lg"></i> Add Category
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="cat-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>Icon</th><th>Category Name</th><th>Description</th>
+                  <th>Products</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="categories-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div><!-- /categories -->
+
+
+      <!-- ========================================
+           PAGE 5: SUBCATEGORIES
+      ======================================== -->
+      <div id="page-subcategories" style="display:none">
+        <div class="page-header">
+          <h2><i class="bi bi-diagram-3" style="color:var(--accent)"></i> Subcategory Management</h2>
+          <p>Manage subcategories under each main category.</p>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input type="text" id="sub-search" placeholder="Search subcategories..." oninput="filterTable('sub-table','sub-search')">
+            </div>
+            <select class="filter-select" id="sub-cat-filter">
+              <option value="">All Categories</option>
+            </select>
+            <button class="btn btn-primary" onclick="openModal('modal-add-subcat')">
+              <i class="bi bi-plus-lg"></i> Add Subcategory
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="sub-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>Subcategory Name</th><th>Parent Category</th><th>Description</th>
+                  <th>Products</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="subcategories-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div><!-- /subcategories -->
+
+
+      <!-- ========================================
+           PAGE 6: PRODUCTS
+      ======================================== -->
+      <div id="page-products" style="display:none">
+        <div class="page-header">
+          <h2><i class="bi bi-box-seam" style="color:var(--accent)"></i> Product Management</h2>
+          <p>Add, edit and manage products across all categories.</p>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input type="text" id="prod-search" placeholder="Search products..." oninput="filterTable('prod-table','prod-search')">
+            </div>
+            <select class="filter-select" id="prod-cat-filter">
+              <option value="">All Categories</option>
+            </select>
+            <select class="filter-select" id="prod-stock-filter">
+              <option value="">All Stock</option>
+              <option value="In Stock">In Stock</option>
+              <option value="Low Stock">Low Stock</option>
+              <option value="Out of Stock">Out of Stock</option>
+            </select>
+            <button class="btn btn-primary" onclick="openModal('modal-add-product')">
+              <i class="bi bi-plus-lg"></i> Add Product
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="prod-table">
+              <thead>
+                <tr>
+                  <th>Image</th><th>Product Name</th><th>Category</th>
+                  <th>Price</th><th>MRP</th><th>Stock</th><th>Rating</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="products-pagination"></div>
+        </div>
+      </div><!-- /products -->
+
+
+      <!-- ========================================
+           PAGE 7: ORDERS
+      ======================================== -->
+      <div id="page-orders" style="display:none">
+        <div class="page-header">
+          <h2><i class="bi bi-receipt" style="color:var(--accent)"></i> Order Management</h2>
+          <p>Track and manage all customer orders.</p>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input type="text" id="order-search" placeholder="Search orders..." oninput="filterTable('order-table','order-search')">
+            </div>
+            <select class="filter-select" id="order-status-filter">
+              <option value="">All Status</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="order-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th><th>Customer</th><th>Items</th><th>Amount</th>
+                  <th>Payment</th><th>Order Status</th><th>Date</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="orders-pagination"></div>
+        </div>
+      </div><!-- /orders -->
+
+
+      <!-- ========================================
+           PAGE 8: PAYMENTS
+      ======================================== -->
+      <div id="page-payments" style="display:none">
+        <div class="page-header">
+          <h2><i class="bi bi-credit-card" style="color:var(--accent)"></i> Payment Management</h2>
+          <p>Monitor all payment transactions on AgriNivo.</p>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input type="text" id="pay-search" placeholder="Search payments..." oninput="filterTable('pay-table','pay-search')">
+            </div>
+            <select class="filter-select">
+              <option value="">All Methods</option>
+              <option value="UPI">UPI</option>
+              <option value="Card">Card</option>
+              <option value="Net Banking">Net Banking</option>
+              <option value="COD">COD</option>
+            </select>
+            <select class="filter-select">
+              <option value="">All Status</option>
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+              <option value="Failed">Failed</option>
+              <option value="Refunded">Refunded</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="pay-table">
+              <thead>
+                <tr>
+                  <th>Payment ID</th><th>Order ID</th><th>Customer</th><th>Amount</th>
+                  <th>Method</th><th>Transaction ID</th><th>Status</th><th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="payments-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="payments-pagination"></div>
+        </div>
+      </div><!-- /payments -->
+
+
+      <!-- ========================================
+           PAGE 9: REVIEWS
+      ======================================== -->
+      <div id="page-reviews" style="display:none">
+        <div class="page-header">
+          <h2><i class="bi bi-star" style="color:var(--accent)"></i> Review Management</h2>
+          <p>Moderate and manage product reviews and ratings.</p>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input type="text" id="rev-search" placeholder="Search reviews..." oninput="filterTable('rev-table','rev-search')">
+            </div>
+            <select class="filter-select">
+              <option value="">All Ratings</option>
+              <option value="5">5 Stars</option>
+              <option value="4">4 Stars</option>
+              <option value="3">3 Stars</option>
+              <option value="2">2 Stars</option>
+              <option value="1">1 Star</option>
+            </select>
+            <select class="filter-select">
+              <option value="">All Status</option>
+              <option value="Approved">Approved</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="rev-table">
+              <thead>
+                <tr>
+                  <th>Customer</th><th>Product</th><th>Rating</th><th>Review</th>
+                  <th>Date</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="reviews-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="reviews-pagination"></div>
+        </div>
+      </div><!-- /reviews -->
+
+
+      <!-- ========================================
+           PAGE 10: REPORTS
+      ======================================== -->
+      <div id="page-reports" style="display:none">
+        <div class="page-header">
+          <h2><i class="bi bi-bar-chart" style="color:var(--accent)"></i> Reports & Analytics</h2>
+          <p>Detailed business reports and performance analytics.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="toolbar" style="margin-bottom:0">
+            <label style="font-size:.8rem;font-weight:600;color:var(--text-muted)">Date Range:</label>
+            <input type="date" class="form-control" style="width:auto;max-width:170px" value="2026-11-01">
+            <span style="font-size:.8rem;color:var(--text-muted)">to</span>
+            <input type="date" class="form-control" style="width:auto;max-width:170px" value="2026-11-25">
+            <button class="btn btn-primary btn-sm"><i class="bi bi-search"></i> Generate Report</button>
+            <button class="btn btn-outline btn-sm" style="margin-left:auto"><i class="bi bi-download"></i> Export CSV</button>
+          </div>
+        </div>
+
+        <div class="report-grid">
+          <div class="report-card">
+            <div class="rc-icon"><i class="bi bi-graph-up"></i></div>
+            <div class="rc-val">&#8377;41.2L</div>
+            <div class="rc-label">Sales This Month</div>
+            <div class="rc-growth">+14.2% vs last month</div>
+          </div>
+          <div class="report-card">
+            <div class="rc-icon"><i class="bi bi-currency-rupee"></i></div>
+            <div class="rc-val">&#8377;2.41Cr</div>
+            <div class="rc-label">Total Revenue</div>
+            <div class="rc-growth">+11.6% YoY</div>
+          </div>
+          <div class="report-card">
+            <div class="rc-icon"><i class="bi bi-box-seam"></i></div>
+            <div class="rc-val">9,860</div>
+            <div class="rc-label">Products Listed</div>
+            <div class="rc-growth">+240 this month</div>
+          </div>
+          <div class="report-card">
+            <div class="rc-icon"><i class="bi bi-person-badge"></i></div>
+            <div class="rc-val">2,540</div>
+            <div class="rc-label">Active Farmers</div>
+            <div class="rc-growth">+86 this month</div>
+          </div>
+          <div class="report-card">
+            <div class="rc-icon"><i class="bi bi-people"></i></div>
+            <div class="rc-val">18,920</div>
+            <div class="rc-label">Total Customers</div>
+            <div class="rc-growth">+5.2% growth</div>
+          </div>
+          <div class="report-card">
+            <div class="rc-icon"><i class="bi bi-receipt"></i></div>
+            <div class="rc-val">41,205</div>
+            <div class="rc-label">Total Orders</div>
+            <div class="rc-growth">+9.1% growth</div>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="card">
+            <div class="card-title"><i class="bi bi-graph-up"></i> Monthly Sales Trend (2026)</div>
+            <div class="chart-wrap"><canvas id="reportSalesChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><i class="bi bi-pie-chart"></i> Revenue by Category</div>
+            <div class="chart-wrap"><canvas id="reportCatChart"></canvas></div>
+          </div>
+        </div>
+      </div><!-- /reports -->
+
+
+      <!-- ========================================
+           PAGE 11: SETTINGS
+      ======================================== -->
+      <div id="page-settings" style="display:none">
+        <div class="page-header">
+          <h2><i class="bi bi-gear" style="color:var(--accent)"></i> Settings</h2>
+          <p>Manage admin profile, store settings and preferences.</p>
+        </div>
+
+        <div class="profile-banner">
+          <div class="profile-avatar-big">A</div>
+          <div>
+            <h3>Admin User</h3>
+            <p>admin@agrinivo.in - Super Administrator</p>
+          </div>
+          <button class="btn btn-outline btn-sm" style="margin-left:auto;border-color:rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.1)">
+            <i class="bi bi-camera"></i> Change Photo
+          </button>
+        </div>
+
+        <div class="tab-nav">
+          <button class="tab-btn active" onclick="switchTab('tab-profile')">Profile</button>
+          <button class="tab-btn" onclick="switchTab('tab-store')">Store Info</button>
+          <button class="tab-btn" onclick="switchTab('tab-password')">Password</button>
+          <button class="tab-btn" onclick="switchTab('tab-notifications')">Notifications</button>
+          <button class="tab-btn" onclick="switchTab('tab-website')">Website</button>
+        </div>
+
+        <div id="tab-profile" class="tab-pane active">
+          <div class="card" style="max-width:640px">
+            <div class="card-title"><i class="bi bi-person"></i> Admin Profile</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-control" value="Admin">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-control" value="User">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" value="admin@agrinivo.in">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mobile Number</label>
+              <input type="tel" class="form-control" value="+91 98765 43210">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Role</label>
+              <input type="text" class="form-control" value="Super Administrator" readonly>
+            </div>
+            <button class="btn btn-primary" onclick="toast('Profile updated successfully!','success')">
+              <i class="bi bi-check2"></i> Save Changes
+            </button>
+          </div>
+        </div>
+
+        <div id="tab-store" class="tab-pane">
+          <div class="card" style="max-width:640px">
+            <div class="card-title"><i class="bi bi-shop"></i> Store Information</div>
+            <div class="form-group">
+              <label class="form-label">Store Name</label>
+              <input type="text" class="form-control" value="AgriNivo">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Store Tagline</label>
+              <input type="text" class="form-control" value="Your Trusted Agriculture Marketplace">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Support Email</label>
+              <input type="email" class="form-control" value="support@agrinivo.in">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Support Phone</label>
+              <input type="text" class="form-control" value="+91 1800-AGR-NIVO">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Store Address</label>
+              <textarea class="form-control" rows="3">Plot 12, Agri Tech Park, Pune, Maharashtra 411001</textarea>
+            </div>
+            <button class="btn btn-primary" onclick="toast('Store info updated!','success')">
+              <i class="bi bi-check2"></i> Save Changes
+            </button>
+          </div>
+        </div>
+
+        <div id="tab-password" class="tab-pane">
+          <div class="card" style="max-width:480px">
+            <div class="card-title"><i class="bi bi-lock"></i> Change Password</div>
+            <div class="form-group">
+              <label class="form-label">Current Password</label>
+              <input type="password" class="form-control" placeholder="••••••••">
+            </div>
+            <div class="form-group">
+              <label class="form-label">New Password</label>
+              <input type="password" class="form-control" placeholder="Min. 8 characters">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirm New Password</label>
+              <input type="password" class="form-control" placeholder="Re-enter new password">
+            </div>
+            <button class="btn btn-primary" onclick="toast('Password changed successfully!','success')">
+              <i class="bi bi-lock-fill"></i> Change Password
+            </button>
+          </div>
+        </div>
+
+        <div id="tab-notifications" class="tab-pane">
+          <div class="card" style="max-width:560px">
+            <div class="card-title"><i class="bi bi-bell"></i> Notification Settings</div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <label style="display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+                <span>
+                  <strong style="display:block;font-size:.88rem">New Order Alerts</strong>
+                  <small style="color:var(--text-muted)">Get notified when a new order is placed</small>
+                </span>
+                <input type="checkbox" checked style="accent-color:var(--accent);width:18px;height:18px">
+              </label>
+              <label style="display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+                <span>
+                  <strong style="display:block;font-size:.88rem">Low Stock Alerts</strong>
+                  <small style="color:var(--text-muted)">Alert when product stock goes below 10</small>
+                </span>
+                <input type="checkbox" checked style="accent-color:var(--accent);width:18px;height:18px">
+              </label>
+              <label style="display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+                <span>
+                  <strong style="display:block;font-size:.88rem">New Farmer Registration</strong>
+                  <small style="color:var(--text-muted)">Alert when a new farmer signs up</small>
+                </span>
+                <input type="checkbox" checked style="accent-color:var(--accent);width:18px;height:18px">
+              </label>
+            </div>
+            <div style="margin-top:16px">
+              <button class="btn btn-primary" onclick="toast('Notification settings saved!','success')">
+                <i class="bi bi-check2"></i> Save Preferences
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-website" class="tab-pane">
+          <div class="card" style="max-width:640px">
+            <div class="card-title"><i class="bi bi-globe"></i> Website Settings</div>
+            <div class="form-group">
+              <label class="form-label">Site URL</label>
+              <input type="url" class="form-control" value="https://agrinivo.in">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Meta Title</label>
+              <input type="text" class="form-control" value="AgriNivo - Your Trusted Agriculture Marketplace">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Meta Description</label>
+              <textarea class="form-control" rows="2">Buy seeds, fertilizers, pesticides and equipment online. Trusted by 18,000+ farmers across India.</textarea>
+            </div>
+            <button class="btn btn-primary" onclick="toast('Website settings saved!','success')">
+              <i class="bi bi-check2"></i> Save Settings
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /settings -->
+
+    </div><!-- /page-wrap -->
+  </div><!-- /main-content -->
+</div><!-- /admin-wrap -->
+
+<!-- ========================================
+     MODALS
+======================================== -->
+
+<!-- Add Farmer Modal -->
+<div class="modal-overlay" id="modal-add-farmer">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><i class="bi bi-person-badge" style="color:var(--accent)"></i>Add New Farmer</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-farmer')"><i class="bi bi-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-control" id="f-name" placeholder="e.g. Ramesh Patel"></div>
+        <div class="form-group"><label class="form-label">Mobile Number *</label><input type="tel" class="form-control" id="f-mobile" placeholder="10-digit mobile"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-control" id="f-email" placeholder="farmer@example.com"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Location / Village</label><input type="text" class="form-control" id="f-location" placeholder="Village, District, State"></div>
+        <div class="form-group"><label class="form-label">Status</label><select class="form-select" id="f-status"><option>Active</option><option>Inactive</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-add-farmer')">Cancel</button>
+      <button class="btn btn-primary" onclick="addFarmer()"><i class="bi bi-check2"></i> Add Farmer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Customer Modal -->
+<div class="modal-overlay" id="modal-add-customer">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><i class="bi bi-person-plus" style="color:var(--accent)"></i>Add New Customer</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-customer')"><i class="bi bi-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-control" id="c-name" placeholder="Customer name"></div>
+        <div class="form-group"><label class="form-label">Mobile *</label><input type="tel" class="form-control" id="c-mobile" placeholder="10-digit mobile"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-control" id="c-email" placeholder="email@example.com"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">City</label><input type="text" class="form-control" id="c-city" placeholder="City"></div>
+        <div class="form-group"><label class="form-label">Status</label><select class="form-select" id="c-status"><option>Active</option><option>Inactive</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-add-customer')">Cancel</button>
+      <button class="btn btn-primary" onclick="addCustomer()"><i class="bi bi-check2"></i> Add Customer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Category Modal -->
+<div class="modal-overlay" id="modal-add-category">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><i class="bi bi-grid" style="color:var(--accent)"></i>Add Category</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-category')"><i class="bi bi-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Category Name *</label><input type="text" class="form-control" id="cat-name" placeholder="e.g. Seeds"></div>
+        <div class="form-group"><label class="form-label">Icon Class</label><input type="text" class="form-control" id="cat-icon" placeholder="bi-flower1"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-control" id="cat-desc" rows="3" placeholder="Short category description..."></textarea></div>
+      <div class="form-group"><label class="form-label">Status</label><select class="form-select" id="cat-status"><option>Active</option><option>Inactive</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-add-category')">Cancel</button>
+      <button class="btn btn-primary" onclick="addCategory()"><i class="bi bi-check2"></i> Add Category</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Subcategory Modal -->
+<div class="modal-overlay" id="modal-add-subcat">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><i class="bi bi-diagram-3" style="color:var(--accent)"></i>Add Subcategory</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-subcat')"><i class="bi bi-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Subcategory Name *</label><input type="text" class="form-control" id="sub-name" placeholder="e.g. Hybrid Seeds"></div>
+      <div class="form-group"><label class="form-label">Parent Category *</label>
+        <select class="form-select" id="sub-parent"></select>
+      </div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-control" id="sub-desc" rows="2" placeholder="Short description..."></textarea></div>
+      <div class="form-group"><label class="form-label">Status</label><select class="form-select" id="sub-status"><option>Active</option><option>Inactive</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-add-subcat')">Cancel</button>
+      <button class="btn btn-primary" onclick="addSubcategory()"><i class="bi bi-check2"></i> Add Subcategory</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Product Modal -->
+<div class="modal-overlay" id="modal-add-product">
+  <div class="modal-box modal-lg">
+    <div class="modal-header">
+      <h3><i class="bi bi-box-seam" style="color:var(--accent)"></i>Add New Product</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-product')"><i class="bi bi-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Product Name *</label><input type="text" class="form-control" id="p-name" placeholder="e.g. Premium Tomato Seeds 100g"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Category *</label>
+          <select class="form-select" id="p-category">
+            <option>Seeds</option><option>Fertilizers</option><option>Pesticides</option>
+            <option>Equipment</option><option>Irrigation</option><option>Tools</option>
+            <option>Organic Products</option><option>Plant Saplings</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Unit</label>
+          <select class="form-select" id="p-unit">
+            <option>per kg</option><option>per pack</option><option>per litre</option>
+            <option>per piece</option><option>per set</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Sale Price (Rs.) *</label><input type="number" class="form-control" id="p-price" placeholder="299"></div>
+        <div class="form-group"><label class="form-label">MRP (Rs.)</label><input type="number" class="form-control" id="p-mrp" placeholder="399"></div>
+        <div class="form-group"><label class="form-label">Stock (units)</label><input type="number" class="form-control" id="p-stock" placeholder="100"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Status</label><select class="form-select" id="p-status"><option>Active</option><option>Inactive</option></select></div>
+        <div class="form-group"><label class="form-label">Product Image URL</label><input type="url" class="form-control" id="p-img" placeholder="assets/images/products/1.jpg"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-add-product')">Cancel</button>
+      <button class="btn btn-primary" onclick="addProduct()"><i class="bi bi-check2"></i> Add Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete Modal -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal-box confirm-box">
+    <div class="modal-body" style="text-align:center;padding:28px 24px">
+      <div class="confirm-icon"><i class="bi bi-trash3"></i></div>
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px">Confirm Delete</h3>
+      <p style="font-size:.83rem;color:var(--text-muted)" id="confirm-msg">Are you sure you want to delete this record? This action cannot be undone.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-confirm')">Cancel</button>
+      <button class="btn btn-danger" id="confirm-yes-btn"><i class="bi bi-trash3"></i> Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- View Order Modal -->
+<div class="modal-overlay" id="modal-view-order">
+  <div class="modal-box modal-lg">
+    <div class="modal-header">
+      <h3><i class="bi bi-receipt" style="color:var(--accent)"></i>Order Details</h3>
+      <button class="modal-close" onclick="closeModal('modal-view-order')"><i class="bi bi-x"></i></button>
+    </div>
+    <div class="modal-body" id="order-detail-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-view-order')">Close</button>
+      <button class="btn btn-primary"><i class="bi bi-printer"></i> Print Invoice</button>
+    </div>
+  </div>
+</div>
+
+<!-- -------------------------------------------------------------------------
+     STATIC ADMIN JAVASCRIPT
+------------------------------------------------------------------------- -->
+<script src="js/admin.js?v=2"></script>
+</body>
+</html>

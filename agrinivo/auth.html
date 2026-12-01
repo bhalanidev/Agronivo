@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>
+    AgriNivo – Login / Register
+  </title>
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <!-- Bootstrap 5.3.3 CSS & Icons (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link href="css/style.css?v=7" rel="stylesheet">
+  <style>
+    .auth-card input.is-invalid,
+    .auth-card .form-control.is-invalid,
+    input[type="password"].is-invalid,
+    .auth-pw-input.is-invalid {
+      border-color: #dc3545 !important;
+      background-image: none !important;
+    }
+
+    .auth-pw-btn {
+      position: absolute !important;
+      top: 0 !important;
+      height: 42px !important;
+      right: 8px !important;
+      transform: none !important;
+      z-index: 10 !important;
+      background: transparent !important;
+      border: none !important;
+      color: #64748b !important;
+      padding: 0 6px !important;
+      cursor: pointer !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1 !important;
+    }
+  </style>
+</head>
+
+<body data-page="auth">
+  <div id="app">
+    <div class="topbar text-center py-2">
+      🌱 Quality Agriculture Products | Trusted Sellers | Fast Delivery
+    </div>
+    <nav class="navbar navbar-expand-lg bg-white sticky-top border-bottom">
+      <div class="container">
+        <a class="navbar-brand brand fw-bold text-primary fs-4" href="index.html">
+          <i class="bi bi-flower2">
+          </i>
+          Agri<span class="text-dark">Nivo</span>
+        </a>
+        <div class="d-flex order-lg-3 align-items-center gap-3">
+          <a class="text-dark" href="shop.html?focus=1" aria-label="Search">
+            <i class="bi bi-search">
+            </i>
+          </a>
+          <a class="text-dark position-relative" href="shop.html?wish=1" aria-label="Wishlist">
+            <i class="bi bi-heart">
+            </i>
+            <span class="badge rounded-pill text-bg-warning position-absolute top-0 start-100 translate-middle"
+              data-wishcount hidden>
+            </span>
+          </a>
+          <a class="text-dark position-relative" href="cart.html" aria-label="Cart">
+            <i class="bi bi-cart3">
+            </i>
+            <span class="badge rounded-pill text-bg-warning position-absolute top-0 start-100 translate-middle"
+              data-cart hidden>
+            </span>
+          </a>
+          <a class="btn btn-primary btn-sm rounded-pill px-3" href="auth.html">
+            Login / Register
+          </a>
+          <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv" aria-label="Menu">
+            <span class="navbar-toggler-icon">
+            </span>
+          </button>
+        </div>
+        <div class="collapse navbar-collapse" id="nv">
+          <ul class="navbar-nav mx-lg-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">
+                Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shop.html">
+                Shop
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="categories.html">
+                Categories
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">
+                About Us
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">
+                Contact Us
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <div class="auth-page-wrap py-3 py-lg-4 d-flex align-items-center">
+        <div class="container">
+          <div class="row g-3 g-xl-4 align-items-stretch justify-content-center">
+
+            <!-- Left Side: Attraction Branding & Farmer Trust Elements -->
+            <div class="col-lg-6 d-none d-lg-flex">
+              <div class="auth-side-brand p-3 p-xl-4 d-flex flex-column justify-content-between w-100 h-100">
+                <div>
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="badge bg-white text-success rounded-pill px-2 py-1 fw-bold shadow-sm"
+                      style="font-size:0.75rem;">
+                      <i class="bi bi-patch-check-fill me-1"></i> Verified Agri Marketplace
+                    </span>
+                    <span class="badge rounded-pill px-2 py-1 fw-semibold"
+                      style="background:rgba(255,255,255,0.18);color:#fff;font-size:0.75rem;">
+                      <i class="bi bi-star-fill text-warning me-1"></i> 4.9 / 5.0 (50k+ Farmers)
+                    </span>
+                  </div>
+
+                  <h1 class="h3 fw-bold mb-2 text-white">Grow Smarter with AgriNivo</h1>
+                  <p class="small mb-3" style="color:#d4ebd7;line-height:1.5;">India's trusted agriculture platform
+                    delivering genuine seeds, organic fertilizers, tools &amp; equipment directly to your farm.</p>
+
+                  <!-- Feature Pills -->
+                  <div class="auth-feature-pill">
+                    <div class="auth-feature-icon">
+                      <i class="bi bi-shield-check text-warning"></i>
+                    </div>
+                    <div>
+                      <b class="d-block text-white" style="font-size:0.88rem;">100% Genuine &amp; Certified Products</b>
+                      <small style="color:#d4ebd7;font-size:0.75rem;">Direct sourcing from authorized manufacturers
+                        &amp; research institutes</small>
+                    </div>
+                  </div>
+
+                  <div class="auth-feature-pill">
+                    <div class="auth-feature-icon">
+                      <i class="bi bi-truck text-warning"></i>
+                    </div>
+                    <div>
+                      <b class="d-block text-white" style="font-size:0.88rem;">Fast Doorstep Farm Delivery</b>
+                      <small style="color:#d4ebd7;font-size:0.75rem;">Active delivery across all states, districts &amp;
+                        remote villages</small>
+                    </div>
+                  </div>
+
+                  <div class="auth-feature-pill">
+                    <div class="auth-feature-icon">
+                      <i class="bi bi-tags text-warning"></i>
+                    </div>
+                    <div>
+                      <b class="d-block text-white" style="font-size:0.88rem;">Direct Wholesale Pricing</b>
+                      <small style="color:#d4ebd7;font-size:0.75rem;">No middleman commission, maximum savings for
+                        farmers</small>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Verified Review Box -->
+                <div class="auth-testimonial-box">
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <div class="text-warning" style="font-size:0.75rem;">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </div>
+                    <span class="badge bg-light text-success fw-bold" style="font-size:0.7rem;">Verified Buyer</span>
+                  </div>
+                  <p class="small mb-2 fst-italic text-white" style="font-size:0.78rem;line-height:1.4;">"Got hybrid
+                    seeds &amp; bio-fertilizers delivered straight to Junagadh within 2 days. 100% genuine quality and
+                    smooth online ordering!"</p>
+                  <div class="d-flex align-items-center gap-2">
+                    <div
+                      class="rounded-circle bg-white text-success fw-bold d-flex align-items-center justify-content-center"
+                      style="width:24px;height:24px;font-size:0.7rem;">DB</div>
+                    <small class="fw-bold text-white" style="font-size:0.75rem;">Bhalani Dev &middot; <span
+                        style="color:#d4ebd7;font-weight:normal;">Junagadh, Gujarat</span></small>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Right Side: Elevated Interactive Auth Card with Floating Labels -->
+            <div class="col-lg-6 col-md-10 col-12 d-flex">
+              <div class="auth-card p-3 p-sm-4 d-flex flex-column justify-content-between w-100 h-100">
+
+                <!-- Brand Logo Header -->
+                <div class="text-center mb-2">
+                  <a class="brand fw-bold text-primary fs-4 text-decoration-none d-inline-flex align-items-center gap-2"
+                    href="index.html">
+                    <i class="bi bi-flower2 fs-3"></i> Agri<span class="text-dark">Nivo</span>
+                  </a>
+                  <p class="text-muted small mt-0 mb-0" style="font-size:0.78rem;">Secure Farmer &amp; Customer Portal
+                  </p>
+                </div>
+
+                <!-- Segmented Pill Switcher -->
+                <ul class="nav auth-nav-pills nav-fill mb-2" role="tablist">
+                  <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#t-login">
+                      <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+                    </button>
+                  </li>
+                  <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#t-reg">
+                      <i class="bi bi-person-plus me-1"></i> Create Account
+                    </button>
+                  </li>
+                </ul>
+
+                <div class="tab-content flex-grow-1 d-flex flex-column justify-content-center">
+
+                  <!-- TAB 1: LOGIN -->
+                  <div class="tab-pane fade show active" id="t-login">
+                    <div class="mb-2">
+                      <h5 class="fw-bold text-dark mb-0">Welcome back! 👋</h5>
+                      <p class="text-muted small mb-2">Sign in with your registered mobile or email to continue.</p>
+                    </div>
+
+                    <!-- Floating Label 1: Email or Mobile -->
+                    <div class="form-floating mb-2">
+                      <input class="form-control" id="li" type="text" data-rule="req"
+                        placeholder="Email or 10-digit Mobile">
+                      <label for="li"><i class="bi bi-person text-success me-1"></i> Email or Mobile Number</label>
+                      <div class="invalid-feedback"></div>
+                    </div>
+
+                    <!-- Floating Label 2: Password with Reveal Button -->
+                    <div class="form-floating position-relative mb-2">
+                      <input class="form-control" id="lp" type="password" data-rule="req" placeholder="Password"
+                        style="padding-right:3rem;">
+                      <label for="lp"><i class="bi bi-shield-lock text-success me-1"></i> Password</label>
+                      <button type="button" class="auth-pw-btn" data-toggle-pw="lp" title="Show / Hide Password"
+                        tabindex="-1">
+                        <i class="bi bi-eye fs-5"></i>
+                      </button>
+                      <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="auth-agree-login" autocomplete="off">
+                        <label class="form-check-label small text-muted" for="auth-agree-login"
+                          style="font-size:0.8rem;">
+                          I agree to AgriNivo's <a href="#" class="text-success text-decoration-none">Terms</a>
+                        </label>
+                      </div>
+                      <a href="#" class="small text-success fw-semibold text-decoration-none" style="font-size:0.8rem;"
+                        data-forgot>Forgot password?</a>
+                    </div>
+
+                    <button class="btn btn-auth-submit w-100 shadow-sm mb-2" data-login>
+                      Sign In to AgriNivo <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+
+                    <div class="text-center pt-2 border-top mt-1">
+                      <span class="text-muted small">New to AgriNivo?</span>
+                      <a href="#t-reg" class="text-success fw-bold small ms-1 text-decoration-none"
+                        data-switch-tab="t-reg">Create a account &rarr;</a>
+                    </div>
+                  </div>
+
+                  <!-- TAB 2: REGISTER (2-Column Grid Layout - Low Height, No Scrolling!) -->
+                  <div class="tab-pane fade" id="t-reg">
+                    <div class="mb-2">
+                      <h5 class="fw-bold text-dark mb-0">Create Account 🌾</h5>
+                      <p class="text-muted small mb-2">Join India's verified farmer network in under a minute.</p>
+                    </div>
+
+                    <div class="row g-2">
+                      <!-- Full Name -->
+                      <div class="col-md-6">
+                        <div class="form-floating mb-1">
+                          <input class="form-control" id="rn" type="text" data-rule="req" placeholder="Full Name">
+                          <label for="rn"><i class="bi bi-person text-success me-1"></i> Full Name</label>
+                          <div class="invalid-feedback"></div>
+                        </div>
+                      </div>
+
+                      <!-- Mobile -->
+                      <div class="col-md-6">
+                        <div class="form-floating mb-1">
+                          <input class="form-control" id="rm" type="tel" data-rule="tel" placeholder="10-digit Mobile">
+                          <label for="rm"><i class="bi bi-phone text-success me-1"></i> Mobile Number</label>
+                          <div class="invalid-feedback"></div>
+                        </div>
+                      </div>
+
+                      <!-- Email Address -->
+                      <div class="col-12">
+                        <div class="form-floating mb-1">
+                          <input class="form-control" id="re" type="email" data-rule="email"
+                            placeholder="Email Address">
+                          <label for="re"><i class="bi bi-envelope text-success me-1"></i> Email Address</label>
+                          <div class="invalid-feedback"></div>
+                        </div>
+                      </div>
+
+                      <!-- Password -->
+                      <div class="col-md-6">
+                        <div class="form-floating position-relative mb-1">
+                          <input class="form-control" id="rp" type="password" data-rule="pw" placeholder="Password"
+                            style="padding-right:2.8rem;">
+                          <label for="rp"><i class="bi bi-shield-lock text-success me-1"></i> Password</label>
+                          <button type="button" class="auth-pw-btn" data-toggle-pw="rp" title="Show / Hide Password"
+                            tabindex="-1">
+                            <i class="bi bi-eye fs-5"></i>
+                          </button>
+                          <div class="invalid-feedback"></div>
+                        </div>
+                      </div>
+
+                      <!-- Confirm Password -->
+                      <div class="col-md-6">
+                        <div class="form-floating position-relative mb-1">
+                          <input class="form-control" id="rc" type="password" data-rule="match"
+                            placeholder="Confirm Password" style="padding-right:2.8rem;">
+                          <label for="rc"><i class="bi bi-shield-check text-success me-1"></i> Confirm Password</label>
+                          <button type="button" class="auth-pw-btn" data-toggle-pw="rc" title="Show / Hide Password"
+                            tabindex="-1">
+                            <i class="bi bi-eye fs-5"></i>
+                          </button>
+                          <div class="invalid-feedback"></div>
+                        </div>
+                      </div>
+
+                      <div class="col-12">
+                        <div class="form-check my-1">
+                          <input class="form-check-input" type="checkbox" id="auth-agree" autocomplete="off">
+                          <label class="form-check-label small text-muted" for="auth-agree" style="font-size:0.75rem;">
+                            I agree to AgriNivo's <a href="#" class="text-success text-decoration-none">Terms</a> &amp;
+                            <a href="#" class="text-success text-decoration-none">Privacy Policy</a>
+                          </label>
+                        </div>
+                      </div>
+
+                      <div class="col-12">
+                        <button class="btn btn-auth-submit w-100 shadow-sm" data-register>
+                          Create AgriNivo Account <i class="bi bi-check-circle ms-1"></i>
+                        </button>
+                      </div>
+
+                      <div class="col-12 text-center pt-2 border-top mt-1">
+                        <span class="text-muted small">Already have an account?</span>
+                        <a href="#t-login" class="text-success fw-bold small ms-1 text-decoration-none"
+                          data-switch-tab="t-login">Sign in &rarr;</a>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- Bottom Trust Badges -->
+                <div
+                  class="text-center mt-2 pt-2 border-top text-muted small d-flex justify-content-center align-items-center gap-3"
+                  style="font-size:0.75rem;">
+                  <span><i class="bi bi-shield-fill-check text-success me-1"></i> 256-Bit SSL Encrypted</span>
+                  <span>&bull;</span>
+                  <span><i class="bi bi-lock-fill text-success me-1"></i> 100% Privacy Protected</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer pt-5 pb-3 mt-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4" id="about">
+            <a class="brand fs-4 fw-bold text-white" href="index.html">
+              <i class="bi bi-flower2">
+              </i>
+              AgriNivo
+            </a>
+            <p class="mt-2">
+              AgriNivo connects farmers and customers with quality seeds, fertilizers, tools and farm supplies from
+              verified sellers across India.
+            </p>
+            <div class="d-flex gap-2">
+              <a class="icon-circle" style="width:38px;height:38px;font-size:1rem" href="#" aria-label="facebook">
+                <i class="bi bi-facebook">
+                </i>
+              </a>
+              <a class="icon-circle" style="width:38px;height:38px;font-size:1rem" href="#" aria-label="twitter-x">
+                <i class="bi bi-twitter-x">
+                </i>
+              </a>
+              <a class="icon-circle" style="width:38px;height:38px;font-size:1rem" href="#" aria-label="instagram">
+                <i class="bi bi-instagram">
+                </i>
+              </a>
+              <a class="icon-circle" style="width:38px;height:38px;font-size:1rem" href="#" aria-label="youtube">
+                <i class="bi bi-youtube">
+                </i>
+              </a>
+            </div>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h5>
+              Quick Links
+            </h5>
+            <ul class="list-unstyled">
+              <li>
+                <a href="index.html">
+                  Home
+                </a>
+              </li>
+              <li>
+                <a href="shop.html">
+                  Shop
+                </a>
+              </li>
+              <li>
+                <a href="about.html#offers">
+                  Offers
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h5>
+              Categories
+            </h5>
+            <ul class="list-unstyled">
+              <li>
+                <a href="shop.html?cat=Seeds">
+                  Seeds
+                </a>
+              </li>
+              <li>
+                <a href="shop.html?cat=Fertilizers">
+                  Fertilizers
+                </a>
+              </li>
+              <li>
+                <a href="shop.html?cat=Pesticides">
+                  Pesticides
+                </a>
+              </li>
+              <li>
+                <a href="shop.html?cat=Farming%20Tools">
+                  Farming Tools
+                </a>
+              </li>
+              <li>
+                <a href="shop.html?cat=Irrigation">
+                  Irrigation
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h5>
+              Support
+            </h5>
+            <ul class="list-unstyled">
+              <li>
+                <a href="contact.html">
+                  Help Center
+                </a>
+              </li>
+              <li>
+                <a href="contact.html">
+                  Shipping
+                  &amp;
+                  Returns
+                </a>
+              </li>
+              <li>
+                <a href="cart.html">
+                  Track Order
+                </a>
+              </li>
+              <li>
+                <a href="contact.html">
+                  FAQs
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2" id="contact">
+            <h5>
+              Contact
+            </h5>
+            <p class="small">
+              📍 Agri Hub, Ahmedabad, Gujarat 380015
+              <br>
+              📞 +91 98765 43210
+              <br>
+              ✉️ support@agrinivo.example
+            </p>
+          </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="d-flex justify-content-between flex-wrap gap-2 small">
+          <span>
+            © 2026 AgriNivo. All rights reserved.
+          </span>
+          <span>
+            <a class="me-3" href="#">
+              Privacy Policy
+            </a>
+            <a href="#">
+              Terms
+              &amp;
+              Conditions
+            </a>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div id="toasts" class="toast-container position-fixed bottom-0 end-0 p-3">
+  </div>
+  <div id="modal-root">
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="js/data.js">
+  </script>
+  <script src="js/components.js?v=3">
+  </script>
+  <script src="js/pages.js?v=5">
+  </script>
+  <script src="js/main.js?v=3">
+  </script>
+</body>
+
+</html>
