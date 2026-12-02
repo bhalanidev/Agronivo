@@ -38,6 +38,6 @@ docker exec -it agrinivo_web python -m backend.seed
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| **Admin** | `admin@agrinivo.com` | `admin123` |
-| **Seller** | `seller@agrinivo.com` | `seller123` |
-| **Buyer** | `user@agrinivo.com` | `user123` |
+| **Admin** |  |  |
+| **Seller** |  |  |
+| **Buyer** |  |  |
