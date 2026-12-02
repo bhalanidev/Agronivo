@@ -32,7 +32,7 @@ services:
       ALGORITHM: ${ALGORITHM:-HS256}
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-120}
     volumes:
-      - ./agrinivo/assets/images/products:/app/agrinivo/assets/images/products
+      - ./frontend/assets/images/products:/app/frontend/assets/images/products
 
 volumes:
   agrinivo_postgres_data:

@@ -79,5 +79,5 @@ app.include_router(orders_payment_router.router)
 app.include_router(seller_router.router)
 app.include_router(admin_router.router)
 
-STATIC_DIR = Path(__file__).resolve().parent.parent / "agrinivo"
+STATIC_DIR = Path(__file__).resolve().parent.parent / "frontend"
 app.mount("/", StaticFiles(directory=str(STATIC_DIR), html=True), name="frontend")

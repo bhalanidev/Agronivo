@@ -12,7 +12,7 @@ from backend.models import Category, Order, OrderItem, Product, User
 from backend.schemas import OrderStatusUpdate, ProductCreate, ProductOut, ProductUpdate
 
 router = APIRouter(prefix="/api/seller", tags=["Seller"])
-UPLOAD_DIR = Path(__file__).resolve().parent.parent.parent / "agrinivo" / "assets" / "images" / "products"
+UPLOAD_DIR = Path(__file__).resolve().parent.parent.parent / "frontend" / "assets" / "images" / "products"
 
 
 def _slugify(text: str) -> str:

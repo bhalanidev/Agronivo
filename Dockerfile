@@ -15,7 +15,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend/ ./backend/
-COPY agrinivo/ ./agrinivo/
+COPY frontend/ ./frontend/
 
 EXPOSE 8000
 
